@@ -8,7 +8,7 @@ Project Objectives
 
 • To analyze overall company profitability through Total Revenue, Total Expenses, Net Profit, and Margin %.
 • To identify departments exceeding their allocated budgets using Budget vs. Actual variance analysis.
-• To track unapproved (Pending) bills and financial liabilities across different departments.
+• To track pending customer payments (receivables) and unpaid bills (expenses) across each department.
 • To evaluate quarterly financial trends across Indian fiscal quarters (Q1–Q4).
 • To measure the revenue contribution of Product Sales versus Service & AMC contracts.
 • To build an interactive, drill-down Complete P&L Statement for management.

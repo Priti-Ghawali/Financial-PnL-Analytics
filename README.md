@@ -24,15 +24,6 @@ Files in this Repository
 • PnL_Dashboard.pbix – Interactive 2-page Power BI Dashboard.
 • images/ – Dashboard screenshots.
 
-Key Business Findings
-
-• Core Sales are Profitable (~60% Gross Margin): Product Sales (~67%) and Service & AMC (~33%) bring good gross profit, but high fixed costs (Salaries & Warehouse Rent) cause a net loss.
-• Best Quarter (Q3 FY 2025-26): Higher Service & AMC sales (₹11.04 Lakhs) and lower salary expenses reduced the quarterly loss to its lowest level (-₹26.58 Lakhs).
-• Budget Overspending: Logistics and Operations spent more than their budgets in all three years.
-• Pending Bills Risk: Over 55% of pending bills (₹16.80 Lakhs) are stuck in the Sales department.
-
-Dashboard Preview
-
 
 1. Executive Profit & Loss Summary
 2. Detailed P&L MIS Statement

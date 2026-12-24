@@ -49,26 +49,29 @@ GROUP BY dd.financial_year, c.account_id, c.account_name
 ORDER BY dd.financial_year ASC, revenue_amount DESC;
 
 -- ----------------------------------------------------------------------------
--- 3. DEPARTMENT-WISE PENDING LIABILITIES
--- Business Question: How much money and how many bills are stuck in 'Pending' status per department?
--- Concept Used: Status Filtering, GROUP BY, Aggregation
+-- 3. DEPARTMENT-WISE PENDING RECEIVABLES & PAYABLES (WORKING CAPITAL IMPACT)
+-- Business Question: How much cash inflow (Receivables) and outflow (Liabilities) 
+--                    is stuck in 'Pending' status across each department?
+-- Concept Used: Conditional Aggregation (CASE WHEN), Multi-Table Joins, GROUP BY
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE VIEW vw_Pending_Liabilities AS
 SELECT 
     dd.financial_year,
     d.dept_id, 
-	d.dept_name,
-    SUM(vw.actual_amount) AS total_pending_amount,
-    COUNT(vw.transaction_id) AS pending_count
+    d.dept_name,
+    SUM(CASE WHEN c.account_type = 'Revenue' THEN vw.actual_amount ELSE 0 END) AS pending_revenue,
+    SUM(CASE WHEN c.account_type IN ('COGS', 'Operating Expense', 'Tax') THEN vw.actual_amount ELSE 0 END) AS pending_expense,
+    COUNT(vw.transaction_id) AS total_pending_bills
 FROM vw_Clean_Transactions vw 
 JOIN Departments d 
-	ON vw.dept_id = d.dept_id
+    ON vw.dept_id = d.dept_id
 JOIN Dim_Date dd 
-	ON vw.transaction_date = dd.date_key
+    ON vw.transaction_date = dd.date_key
+JOIN Chart_of_Accounts c 
+    ON vw.account_id = c.account_id
 WHERE vw.status = 'Pending'
-GROUP BY dd.financial_year, vw.dept_id, d.dept_name
-ORDER BY dd.financial_year, total_pending_amount DESC;
-
+GROUP BY dd.financial_year, d.dept_id, d.dept_name
+ORDER BY dd.financial_year, pending_expense DESC;
 
 -- ----------------------------------------------------------------------------
 -- 4. QUARTERLY REVENUE VS EXPENSE TREND
